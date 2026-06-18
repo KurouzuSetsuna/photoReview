@@ -1,0 +1,23 @@
+# Photo Review System — Configuration
+# language: ja (Japanese) or en (English)
+language: ja
+
+output:
+  reviews_dir: reviews/
+  captions_dir: captions/
+
+review:
+  aspects:
+    - composition
+    - technical
+    - content
+  # scoring: maximum score per aspect (5 or 10)
+  scoring: 5
+
+caption:
+  title_max_chars: 30
+  caption_max_chars: 200
+  sns_platforms:
+    - instagram
+    - twitter
+    - facebook

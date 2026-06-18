@@ -1,0 +1,52 @@
+# 出力ファイル（生成される写真レビュー・キャプション）
+reviews/*
+!reviews/.gitkeep
+captions/*
+!captions/.gitkeep
+
+# 開発ドキュメント
+docs/
+
+# Claudeローカル設定
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# 環境変数
+.env
+.env.local
+
+# エディタ/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ログ・一時ファイル
+*.log
+*.tmp
+.cache/
+
+# テスト用画像（必要に応じてコメントアウト）
+# *.jpg
+# *.jpeg
+# *.png
+# *.heic
+# *.webp
