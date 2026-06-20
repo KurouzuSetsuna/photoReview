@@ -5,6 +5,7 @@ language: ja
 output:
   reviews_dir: reviews/
   captions_dir: captions/
+  exhibitions_dir: exhibitions/
 
 review:
   aspects:
@@ -21,3 +22,9 @@ caption:
     - instagram
     - twitter
     - facebook
+
+exhibition:
+  # scoring: maximum score for layout balance (5 or 10)
+  scoring: 5
+  # include_technical: perform detailed technical analysis of each photo
+  include_technical: false

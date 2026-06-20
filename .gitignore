@@ -1,8 +1,10 @@
-# 出力ファイル（生成される写真レビュー・キャプション）
+# 出力ファイル（生成される写真レビュー・キャプション・展示レビュー）
 reviews/*
 !reviews/.gitkeep
 captions/*
 !captions/.gitkeep
+exhibitions/*
+!exhibitions/.gitkeep
 
 # 開発ドキュメント
 docs/

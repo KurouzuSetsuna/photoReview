@@ -14,6 +14,7 @@
 |---|---|
 | `/photo-review <画像>` | EXIF情報 + 構図・技術・内容の並列エージェント評価 + スコア + 改善提案 |
 | `/photo-caption <画像>` | タイトル（30文字以内）+ キャプション（200文字） + Instagram / Twitter / Facebook 用文章 |
+| `/exhibition-review <JSON>` | 展示レイアウト分析 + 個別写真評価 + 配置構成レビュー（exhibitionDisplaySimulator形式） |
 
 **対応フォーマット:** JPEG, PNG, HEIC, WEBP, TIFF, RAW (ARW, CR2, NEF, DNG, ORF, RW2)
 
@@ -90,6 +91,16 @@ pip install Pillow
 
 出力先: `captions/photo-caption-20260618.md`
 
+### 展示レビュー
+
+```
+/exhibition-review /path/to/exhibition-layout.json
+```
+
+出力先: `exhibitions/exhibition-layout-20260618.md`
+
+**注意:** 入力ファイルは [exhibitionDisplaySimulator](https://github.com/KurouzuSetsuna/exhibitionDisplaySimulator) からエクスポートしたJSON形式である必要があります。
+
 ### 出力例 / Example Output
 
 - [レビューサンプル / Sample Review](examples/sample-review.md)
@@ -106,11 +117,16 @@ pip install Pillow
 language: ja
 
 output:
-  reviews_dir: reviews/    # レビュー出力先
-  captions_dir: captions/  # キャプション出力先
+  reviews_dir: reviews/      # レビュー出力先
+  captions_dir: captions/    # キャプション出力先
+  exhibitions_dir: exhibitions/  # 展示レビュー出力先
 
 review:
-  scoring: 5               # スコアの最大値 (5 or 10)
+  scoring: 5                 # スコアの最大値 (5 or 10)
+
+exhibition:
+  scoring: 5                 # 展示スコアの最大値 (5 or 10)
+  include_technical: false   # 個別写真の詳細技術分析を有効化
 
 caption:
   title_max_chars: 30      # タイトルの最大文字数
@@ -182,6 +198,20 @@ caption:
     └── caption-agent (タイトル + キャプション + SNS文章生成)
     ↓
 captions/*.md
+```
+
+```
+/exhibition-review layout.json
+    ↓
+[.claude/commands/exhibition-review.md]
+    ├── 個別写真を並列分析
+    │     └── exhibition-photo-agent × N (色調・被写体・雰囲気)
+    ├── 配置構成を分析
+    │     └── exhibition-layout-agent (バランス・間隔・動線・壁面利用率)
+    └── 統合レビュー生成
+          └── exhibition-summary-agent
+    ↓
+exhibitions/*.md
 ```
 
 ---
